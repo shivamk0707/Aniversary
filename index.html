@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary My Love 💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #590d22, #2b0510, #120207);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 15px;
+  }
+  .petals { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+  .petal {
+    position: absolute; top: -10%; font-size: 20px;
+    animation: fall linear infinite; opacity: 0.85;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+  .card {
+    position: relative; z-index: 5;
+    width: 100%; max-width: 410px;
+    background: rgba(45, 8, 20, 0.88);
+    border: 2px solid #e0a96d;
+    border-radius: 26px;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(224, 169, 109, 0.25);
+    backdrop-filter: blur(10px);
+  }
+  .script-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: #ffd194;
+    text-shadow: 0 2px 10px rgba(255, 209, 148, 0.4);
+    margin-bottom: 6px;
+  }
+  .subtitle { font-size: 13px; color: #f8c8d8; margin-bottom: 18px; }
+  .screen { display: none; animation: fadeIn 0.5s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+  /* Passcode Screen */
+  .pass-dots { display: flex; justify-content: center; gap: 12px; margin: 15px 0; }
+  .dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid #ffd194; background: transparent; transition: 0.2s;
+  }
+  .dot.filled { background: #ffd194; box-shadow: 0 0 10px #ffd194; }
+  .keypad {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    max-width: 240px; margin: 15px auto;
+  }
+  .key {
+    background: rgba(255, 209, 148, 0.12);
+    border: 1px solid rgba(255, 209, 148, 0.4);
+    color: #ffd194; font-size: 18px; font-weight: 600;
+    padding: 12px; border-radius: 14px; cursor: pointer; transition: 0.2s;
+  }
+  .key:active { background: #ffd194; color: #3d0818; transform: scale(0.94); }
+
+  /* Photo & Letter */
+  .couple-frame {
+    width: 150px; height: 150px; margin: 0 auto 14px;
+    border-radius: 50%; padding: 5px;
+    background: linear-gradient(135deg, #ffd194, #ff758f, #ffd194);
+    box-shadow: 0 0 25px rgba(255, 117, 143, 0.5);
+  }
+  .couple-frame img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    border: 3px solid #2b0510;
+  }
+  .letter-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 209, 148, 0.35);
+    border-radius: 16px; padding: 15px;
+    font-size: 13.5px; line-height: 1.6; color: #ffe5ec;
+    margin-bottom: 16px; text-align: left;
+  }
+
+  /* Love Meter */
+  .meter-wrap { margin: 18px 0; }
+  input[type=range] {
+    width: 100%; accent-color: #ff4d6d; cursor: pointer; height: 8px;
+  }
+  .meter-val { font-size: 22px; font-weight: 700; color: #ffd194; margin-top: 6px; }
+
+  /* Scratch Card */
+  .scratch-box {
+    position: relative; width: 280px; height: 110px;
+    margin: 14px auto; border-radius: 16px; overflow: hidden;
+    border: 2px solid #ffd194; background: #fff0f3; color: #590d22;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 10px;
+  }
+  #scratchCanvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    cursor: crosshair; touch-action: none;
+  }
+
+  /* Date Vouchers */
+  .voucher {
+    background: linear-gradient(135deg, rgba(255,209,148,0.18), rgba(255,77,109,0.22));
+    border: 1.5px dashed #ffd194;
+    border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  .claim-btn {
+    background: #ffd194; color: #3d0818; border: none;
+    padding: 6px 12px; border-radius: 20px; font-weight: 700;
+    font-size: 11.5px; cursor: pointer;
+  }
+  .claim-btn.claimed { background: #4ade80; color: #052e16; }
+
+  .btn {
+    background: linear-gradient(135deg, #ffd194, #e0a96d);
+    color: #3d0818; border: none; padding: 12px 24px;
+    border-radius: 30px; font-weight: 700; font-size: 14px;
+    cursor: pointer; box-shadow: 0 6px 20px rgba(224, 169, 109, 0.35);
+    transition: 0.2s; margin-top: 8px;
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  .music-btn {
+    position: fixed; top: 14px; right: 14px; z-index: 20;
+    background: rgba(45, 8, 20, 0.85); border: 1.5px solid #ffd194;
+    color: #ffd194; width: 40px; height: 40px; border-radius: 50%;
+    font-size: 18px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+<button class="music-btn" onclick="toggleMusic()" id="mBtn">🎵</button>
+<div class="petals" id="petals"></div>
+
+<div class="card">
+  <!-- SCREEN 1: PASSCODE -->
+  <div class="screen active" id="s1">
+    <div style="font-size:34px;">💍✨</div>
+    <h1 class="script-title">Our Special Day</h1>
+    <p class="subtitle">Enter our secret anniversary code (Hint: 1234) 💖</p>
+    <div class="pass-dots">
+      <div class="dot" id="d0"></div>
+      <div class="dot" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+    </div>
+    <p id="err" style="color:#ff758f; font-size:12px; height:16px;"></p>
+    <div class="keypad">
+      <button class="key" onclick="press('1')">1</button>
+      <button class="key" onclick="press('2')">2</button>
+      <button class="key" onclick="press('3')">3</button>
+      <button class="key" onclick="press('4')">4</button>
+      <button class="key" onclick="press('5')">5</button>
+      <button class="key" onclick="press('6')">6</button>
+      <button class="key" onclick="press('7')">7</button>
+      <button class="key" onclick="press('8')">8</button>
+      <button class="key" onclick="press('9')">9</button>
+      <button class="key" onclick="clearCode()">⌫</button>
+      <button class="key" onclick="press('0')">0</button>
+      <button class="key" onclick="checkCode()">💖</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: COUPLE PHOTO & LETTER -->
+  <div class="screen" id="s2">
+    <h1 class="script-title">Happy Anniversary!</h1>
+    <p class="subtitle">To My Forever & Always ❤️🥂</p>
+    <div class="couple-frame">
+      <img src="couple.jpg" alt="Couple Photo">
+    </div>
+    <div class="letter-box">
+      <strong>My Dearest Love,</strong><br>
+      Every moment with you feels like a beautiful dream. Thank you for filling my life with endless laughter, warmth, and unconditional love. Here’s to many more years of togetherness! 💖✨
+    </div>
+    <button class="btn" onclick="go('s3')">Next Surprise 👉</button>
+  </div>
+
+  <!-- SCREEN 3: LOVE METER -->
+  <div class="screen" id="s3">
+    <div style="font-size:36px;">💘</div>
+    <h1 class="script-title">Love Meter</h1>
+    <p class="subtitle">Slide to show how much you love me! 😘</p>
+    <div class="meter-wrap">
+      <input type="range" min="0" max="100" value="20" id="loveRange" oninput="updateMeter(this.value)">
+      <div class="meter-val" id="meterText">20% 💖</div>
+    </div>
+    <p id="meterMsg" style="font-size:13px; color:#ffd194; min-height:20px;">Slide all the way to 100% to unlock your gift! 🎁</p>
+    <button class="btn" id="unlockBtn" style="display:none;" onclick="go('s4'); initScratch();">Unlock Secret Gift 🎁</button>
+  </div>
+
+  <!-- SCREEN 4: SCRATCH CARD & VOUCHERS -->
+  <div class="screen" id="s4">
+    <h1 class="script-title">Anniversary Gift</h1>
+    <p class="subtitle">Scratch the golden card below ✨</p>
+    <div class="scratch-box">
+      <div style="font-weight:700; font-size:15px;">🎉 You Won a Lifetime of Hugs & Kisses! 😘💖</div>
+      <div style="font-size:11.5px; margin-top:4px;">+ Unlimited Love Forever!</div>
+      <canvas id="scratchCanvas" width="280" height="110"></canvas>
+    </div>
+
+    <p style="font-size:13px; color:#ffd194; margin-top:12px; font-weight:600;">Claim Your Couple Date Vouchers 👇</p>
+    <div class="voucher">
+      <span>🕯️ Candlelight Dinner Date</span>
+      <button class="claim-btn" onclick="claim(this)">Claim</button>
+    </div>
+    <div class="voucher">
+      <span>🚗 Midnight Long Drive + Ice Cream</span>
+      <button class="claim-btn" onclick="claim(this)">Claim</button>
+    </div>
+    <div class="voucher">
+      <span>🎬 Cozy Movie & Pizza Night</span>
+      <button class="claim-btn" onclick="claim(this)">Claim</button>
+    </div>
+    <p style="font-size:11px; color:#f8c8d8; margin-top:8px;">Take a screenshot & send it to me! 📸❤️</p>
+  </div>
+</div>
+
+<script>
+  // Petals animation
+  const petalsEl = document.getElementById('petals');
+  const icons = ['🌹', '💖', '✨', '🌸', '❤️'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.innerText = icons[i % icons.length];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (4 + Math.random() * 5) + 's';
+    p.style.animationDelay = Math.random() * 5 + 's';
+    petalsEl.appendChild(p);
+  }
+
+  // Music toggle
+  const music = document.getElementById('bgMusic');
+  let playing = false;
+  function toggleMusic() {
+    if (playing) { music.pause(); document.getElementById('mBtn').innerText = '🔇'; }
+    else { music.play().catch(()=>{}); document.getElementById('mBtn').innerText = '🎵'; }
+    playing = !playing;
+  }
+
+  // Passcode logic
+  let code = "";
+  const correct = "1234";
+  function press(n) {
+    if (code.length < 4) {
+      code += n;
+      updateDots();
+      if (code.length === 4) setTimeout(checkCode, 250);
+    }
+  }
+  function clearCode() {
+    code = code.slice(0, -1);
+    updateDots();
+    document.getElementById('err').innerText = "";
+  }
+  function updateDots() {
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('d' + i).classList.toggle('filled', i < code.length);
+    }
+  }
+  function checkCode() {
+    if (code === correct) {
+      music.play().then(() => { playing = true; }).catch(()=>{});
+      go('s2');
+    } else {
+      document.getElementById('err').innerText = "Wrong code! Try 1234 💕";
+      code = "";
+      updateDots();
+    }
+  }
+
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // Love meter
+  function updateMeter(val) {
+    document.getElementById('meterText').innerText = val + "% 💖";
+    const msg = document.getElementById('meterMsg');
+    const btn = document.getElementById('unlockBtn');
+    if (val >= 100) {
+      document.getElementById('meterText').innerText = "∞ Infinity Love! 💖🔥";
+      msg.innerText = "Aww! Maximum Love Unlocked! 🥰";
+      btn.style.display = "inline-block";
+    } else {
+      msg.innerText = "Keep sliding to 100%! 😘";
+      btn.style.display = "none";
+    }
+  }
+
+  // Scratch card
+  function initScratch() {
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 280, 110);
+    grad.addColorStop(0, '#ffd194');
+    grad.addColorStop(1, '#d49a52');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 280, 110);
+    ctx.fillStyle = '#3d0818';
+    ctx.font = 'bold 15px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('✨ Scratch Here With Finger ✨', 140, 60);
+
+    let isDrawing = false;
+    function scratch(x, y) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    canvas.addEventListener('mousedown', () => isDrawing = true);
+    canvas.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('mousemove', e => {
+      if (!isDrawing) return;
+      const r = canvas.getBoundingClientRect();
+      scratch(e.clientX - r.left, e.clientY - r.top);
+    });
+    canvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches[0];
+      scratch(t.clientX - r.left, t.clientY - r.top);
+    }, { passive: false });
+  }
+
+  // Vouchers
+  function claim(btn) {
+    btn.innerText = "Claimed ✓";
+    btn.classList.add("claimed");
+  }
+</script>
+</body>
+</html>
